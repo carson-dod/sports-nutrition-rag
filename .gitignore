@@ -1,0 +1,27 @@
+# Environment
+.env
+*.env
+
+# Vector index (regenerate from source docs)
+data/faiss_index/
+
+# PDFs (store separately if large)
+data/papers/*.pdf
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.coverage
+dist/
+build/
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
