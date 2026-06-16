@@ -7,6 +7,7 @@ import os
 import sys
 import streamlit as st
 from dotenv import load_dotenv
+from pathlib import Path
 
 load_dotenv()
 sys.path.insert(0, os.path.dirname(__file__))
@@ -268,7 +269,13 @@ st.markdown("---")
 @st.cache_resource(show_spinner="Loading research index...")
 def load_pipeline():
     pipeline = NutritionRAGPipeline(RAGConfig())
-    pipeline.load_index()
+    index_path = Path("data/faiss_index")
+    if not index_path.exists():
+        with st.spinner("Building index from PubMed research (first run only, ~2 mins)..."):
+            from demo import RESEARCH_URLS
+            pipeline.build(data_dir="data/papers", urls=RESEARCH_URLS)
+    else:
+        pipeline.load_index()
     return pipeline
 
 pipeline = load_pipeline()
