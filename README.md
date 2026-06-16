@@ -1,4 +1,5 @@
 # Sports Nutrition & Body Composition RAG Pipeline
+**Live Demo:** [sports-nutrition-rag.streamlit.app](https://sports-nutrition-rag.streamlit.app)
 
 **Author:** Carson Dod | Systems Engineering, UVA '27  
 **Stack:** Python · LangChain · FAISS · sentence-transformers · Anthropic Claude · Streamlit  
